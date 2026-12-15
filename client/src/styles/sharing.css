@@ -1,0 +1,239 @@
+.ss-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(24, 34, 25, .35);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ss-modal {
+    width: 100%;
+    max-width: 490px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e1e6dc;
+    border-radius: 22px;
+    padding: 30px;
+    color: #29332a;
+    box-shadow: 0 24px 80px #18251926;
+    font-family: Urbanist, sans-serif;
+}
+
+.ss-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ss-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #e8efe2;
+    color: #45634b;
+    display: grid;
+    place-items: center;
+}
+
+.ss-close,
+.ss-remove {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #73796e;
+    padding: 8px;
+}
+
+.ss-modal h2 {
+    font-family: Outfit, sans-serif;
+    font-size: 29px;
+    margin: 20px 0 8px;
+}
+
+.ss-description {
+    color: #73796e;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.ss-modal label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.ss-modal input,
+.ss-modal select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dce4d7;
+    border-radius: 9px;
+    padding: 13px;
+    font: inherit;
+    background: #fff;
+    color: #29332a;
+}
+
+.ss-modal input:focus,
+.ss-modal select:focus {
+    outline: 2px solid #a8bca0;
+}
+
+.ss-invite-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ss-invite-row select {
+    flex: 1;
+    min-width: 0;
+}
+
+.ss-primary,
+.se-share-button {
+    background: #45634b;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.ss-primary:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.ss-primary:hover,
+.se-share-button:hover {
+    background: #344e39;
+}
+
+.ss-members {
+    border-top: 1px solid #e1e6dc;
+    margin-top: 24px;
+    padding-top: 18px;
+}
+
+.ss-members h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.ss-members p {
+    color: #73796e;
+    font-size: 14px;
+}
+
+.ss-member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.ss-avatar {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e8efe2;
+    color: #45634b;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.ss-member-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+.ss-member-info span {
+    font-size: 12px;
+    color: #73796e;
+}
+
+.ss-role {
+    font-size: 12px;
+    text-transform: capitalize;
+    color: #45634b;
+}
+
+.ss-remove:hover {
+    color: #bd443b;
+}
+
+.ss-copy {
+    width: 100%;
+    background: #f5f7f2;
+    border: 1px solid #dce4d7;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 20px;
+    color: #45634b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ss-error,
+.ss-success {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.ss-error {
+    background: #fcecea;
+    color: #b44236;
+}
+
+.ss-success {
+    background: #e8efe2;
+    color: #45634b;
+}
+
+.se-viewer-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #73796e;
+    background: #f0f3ed;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 500px) {
+    .ss-modal {
+        padding: 22px;
+    }
+
+    .ss-invite-row {
+        flex-direction: column;
+    }
+}
