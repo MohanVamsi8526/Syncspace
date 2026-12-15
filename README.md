@@ -1,126 +1,128 @@
-# SyncSpace
 
-### AI-Powered Real-Time Collaborative Workspace
+# SyncSpace — Real-Time Collaborative Workspace
 
-SyncSpace is a full-stack collaborative document workspace that enables users to create, edit, share, and manage documents in real time. It combines rich-text editing, conflict-free collaboration, document version control, and AI-powered assistance within a modern and intuitive interface.
+SyncSpace is a full-stack, AI-powered collaborative document workspace that enables users to create, edit, share, and collaborate on documents in real time.
 
----
+Built with modern web technologies, SyncSpace combines collaborative editing, intelligent document analysis, version control, and role-based access management into a unified workspace.
 
-## Features
+## Live Demo
 
-### Real-Time Collaboration
-- Simultaneous multi-user document editing.
-- Conflict-free state synchronization using Yjs and CRDTs.
-- Real-time communication through Socket.IO.
-- Active collaborator presence.
+**Website:** https://syncspace-eosin.vercel.app/
+
+**GitHub:** https://github.com/MohanVamsi8526/Syncspace
+
+> The backend is hosted on Render's free tier. The initial request may take some time if the server is inactive.
+
+## Key Features
+
+### Real-Time Collaborative Editing
+- Multiple users can edit the same document simultaneously.
+- Real-time synchronization using Socket.IO and Yjs.
+- Conflict resolution using CRDT-based collaboration.
+- Automatic document saving.
+- Active collaborator presence indicators.
+
+### AI-Powered Document Assistant
+- Generate document summaries.
+- Extract key takeaways.
+- Identify actionable items.
+- Powered by Groq's AI inference API.
+
+### Document Time Machine
+- Automatic document version snapshots.
+- Create named checkpoints.
+- Preview previous document versions.
+- Restore documents to earlier versions.
+- Backup snapshots before restoration.
+
+### Document Sharing
+- Share documents with registered users.
+- Role-based access control.
+- Editor and Viewer permissions.
+- Manage and remove collaborators.
+- Copy shareable document links.
 
 ### Rich Text Editor
-- Interactive rich-text editing powered by TipTap.
-- Text formatting, headings, lists, and alignment.
-- Automatic document saving.
-- Real-time word and character counts.
+- Modern document editing experience powered by TipTap.
+- Headings, bold, italic, and text formatting.
+- Ordered and unordered lists.
+- Text alignment.
+- Word and character counts.
+- Automatic saving.
+
+### Authentication and Authorization
+- Email and password registration.
+- Google OAuth authentication.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Protected routes and authenticated API access.
 
 ### Document Management
-- Create, edit, rename, and delete documents.
+- Create, rename, and delete documents.
 - Search and organize documents.
 - Mark important documents as favorites.
 - Personalized workspace dashboard.
 
-### Authentication
-- Email and password registration and login.
-- Google OAuth authentication.
-- JWT-based authentication.
-- Password hashing using bcrypt.
-- Protected routes and API endpoints.
-
-### Document Sharing
-- Share documents with registered users.
-- Owner, editor, and viewer permissions.
-- Manage and revoke collaborator access.
-- Server-side authorization checks.
-
-### Time Machine — Version History
-- Automatic document snapshots.
-- Manually named checkpoints.
-- Preview previous document versions.
-- Restore earlier document content.
-- Automatic backup before restoration.
-
-### AI Document Assistant
-- Generate document summaries.
-- Extract important key takeaways.
-- Identify actionable tasks.
-- LLM integration powered by Groq.
-
----
-
-## Technology Stack
+## Tech Stack
 
 | Category | Technologies |
-| --- | --- |
-| Frontend | React.js, Vite, CSS |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
+| Database | MongoDB Atlas, Mongoose |
 | Real-Time Communication | Socket.IO |
-| Collaborative Editing | Yjs, CRDTs |
+| Collaborative Editing | Yjs, CRDT |
 | Rich Text Editor | TipTap |
-| Authentication | JWT, bcrypt, Google OAuth |
 | Artificial Intelligence | Groq API |
-| UI and Animations | Lucide React, Framer Motion |
+| Authentication | JWT, Google OAuth, bcrypt |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 | Version Control | Git, GitHub |
-
----
 
 ## System Architecture
 
-```text
-                  React Frontend
-                        |
-              REST API / WebSockets
-                        |
-                Node.js + Express
-                        |
-       +----------------+----------------+
-       |                |                |
- Authentication    Collaboration    AI Assistant
- JWT / Google      Socket.IO/Yjs      Groq API
-       |                |
-       +----------------+
-                |
-             MongoDB
-      Documents and Versions
+```mermaid
+flowchart TD
+    U[Users] --> F[React Frontend - Vercel]
+    F -->|REST API| B[Node.js and Express - Render]
+    F <-->|Socket.IO and Yjs| B
+    B --> D[(MongoDB Atlas)]
+    B --> AI[Groq AI API]
+    F --> G[Google OAuth]
+    G --> F
+    B --> A[Authentication and Access Control]
 ```
 
-## How Real-Time Collaboration Works
+## How It Works
 
-1. A user opens a document and establishes a Socket.IO connection.
-2. The server authenticates the user and validates document permissions.
-3. The client initializes a Yjs document using the synchronized document state.
-4. Local editing operations generate CRDT updates.
-5. The server validates, persists, and broadcasts updates to connected collaborators.
-6. Yjs merges concurrent updates to maintain a consistent document state.
-
-This approach enables simultaneous document editing without relying on traditional document-level locking.
-
----
+1. Users register or sign in using email and password or Google authentication.
+2. Authenticated users can create and manage documents from their dashboard.
+3. Documents are edited using the TipTap rich text editor.
+4. Socket.IO establishes real-time communication between collaborators.
+5. Yjs synchronizes document changes using CRDT-based conflict resolution.
+6. Document content and version snapshots are persisted in MongoDB.
+7. The AI assistant analyzes document content through the Groq API.
+8. Document owners can manage collaborators and restore previous versions.
 
 ## Project Structure
 
 ```text
-syncspace/
+Syncspace/
 |
 |-- client/
+|   |-- public/
 |   |-- src/
 |   |   |-- components/
-|   |   |-- pages/
 |   |   |-- hooks/
+|   |   |-- pages/
 |   |   |-- services/
 |   |   |-- styles/
 |   |   |-- App.jsx
 |   |   |-- main.jsx
-|   |-- .env.example
+|   |-- index.html
 |   |-- package.json
-|   |-- vite.config.js
 |
 |-- server/
 |   |-- config/
@@ -130,7 +132,6 @@ syncspace/
 |   |-- routes/
 |   |-- services/
 |   |-- sockets/
-|   |-- .env.example
 |   |-- server.js
 |   |-- package.json
 |
@@ -138,50 +139,62 @@ syncspace/
 |-- README.md
 ```
 
----
-
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm
-- MongoDB
+Make sure the following are installed or configured:
+
+- Node.js
+- npm
+- Git
+- MongoDB or MongoDB Atlas
 - Google OAuth Client ID
-- Groq API key
+- Groq API Key
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/syncspace.git
-cd syncspace
+git clone https://github.com/MohanVamsi8526/Syncspace.git
+cd Syncspace
 ```
 
-### 2. Backend Setup
+### 2. Install Backend Dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the server directory using `.env.example` as a reference.
+### 3. Configure Backend Environment Variables
+
+Create a `.env` file inside the `server` directory.
 
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/syncspace
 JWT_SECRET=your_secure_jwt_secret
 CLIENT_URL=http://localhost:5173
-GOOGLE_CLIENT_ID=your_google_client_id
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
+GOOGLE_CLIENT_ID=your_google_client_id
 ```
 
-Ensure MongoDB is running and start the backend:
+You can also use a MongoDB Atlas connection string instead of a local MongoDB instance.
+
+### 4. Start the Backend
 
 ```bash
 npm run dev
 ```
 
-### 3. Frontend Setup
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### 5. Install Frontend Dependencies
 
 Open another terminal from the project root.
 
@@ -190,7 +203,9 @@ cd client
 npm install
 ```
 
-Create a `.env` file inside the client directory.
+### 6. Configure Frontend Environment Variables
+
+Create a `.env` file inside the `client` directory.
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -198,7 +213,11 @@ VITE_SOCKET_URL=http://localhost:5000
 VITE_GOOGLE_CLIENT_ID=your_google_client_id
 ```
 
-Start the frontend:
+Use the same Google Client ID in both frontend and backend configurations.
+
+Add `http://localhost:5173` to the authorized JavaScript origins in your Google OAuth configuration.
+
+### 7. Start the Frontend
 
 ```bash
 npm run dev
@@ -206,63 +225,66 @@ npm run dev
 
 Open the application at:
 
+```text
 http://localhost:5173
-
-For Google authentication, configure the frontend URL as an authorized JavaScript origin in Google Cloud.
-
----
-
-## Core Engineering Concepts
-
-- Conflict-Free Replicated Data Types (CRDTs)
-- Concurrent document editing
-- WebSocket-based communication
-- Real-time state synchronization
-- RESTful API architecture
-- Role-based access control
-- JWT authentication
-- Document versioning and restoration
-- Database persistence
-- Large Language Model integration
-
----
+```
 
 ## Deployment
 
-| Component | Platform |
-| --- | --- |
+SyncSpace is deployed using a cloud-based architecture.
+
+| Service | Platform |
+|---|---|
 | Frontend | Vercel |
 | Backend | Render |
 | Database | MongoDB Atlas |
-| AI Services | Groq |
+| AI Inference | Groq |
+| Google Authentication | Google Cloud |
 
-Deployment in progress. Live application URL will be added after deployment.
+The frontend communicates with the backend through REST APIs and WebSocket connections.
 
----
+Environment variables are configured separately on the hosting platforms to keep sensitive credentials outside the source code.
 
-## Current Limitations
+## Engineering Highlights
 
-- Collaboration currently uses a single-server architecture.
-- Manual email registration does not verify email ownership.
-- Email-based sharing requires additional verification safeguards before public use.
-- Offline editing has limited support.
-- AI-generated insights may contain inaccuracies.
+- Full-stack application architecture.
+- CRDT-based collaborative document synchronization.
+- Persistent real-time document editing.
+- WebSocket-based bidirectional communication.
+- Role-based document authorization.
+- JWT-based session authentication.
+- Document versioning and restoration.
+- Integration with external AI inference services.
+- Cloud deployment and environment configuration.
+
+## Security and Current Limitations
+
+- Passwords are hashed using bcrypt.
+- Protected API routes require authentication.
+- Document access is controlled through ownership and collaborator permissions.
+- Sensitive environment variables are excluded from version control.
+- Email/password registration does not currently verify email ownership.
+- The application is designed as a portfolio project and is not intended for storing sensitive or confidential information.
+- The free hosting tier may introduce cold-start delays.
 
 ## Future Enhancements
 
-- Verified email-based document sharing.
-- Collaborative cursor tracking.
-- Improved offline editing support.
-- Distributed collaboration infrastructure.
-
----
+- Live collaborator cursors.
+- Document comments and discussions.
+- Email verification and invitation workflows.
+- Offline editing support.
+- Workspace and team management.
+- Advanced AI-powered writing assistance.
+- Document export functionality.
 
 ## Author
 
 **Mohan Vamsi**
 
-Full-Stack Development | Artificial Intelligence | Software Engineering
+GitHub: https://github.com/MohanVamsi8526
 
 ---
 
-If you find this project useful, consider giving the repository a star.
+Built to explore modern full-stack engineering, real-time collaboration, artificial intelligence, and cloud deployment.
+
+If you find this project interesting, consider giving the repository a star.
